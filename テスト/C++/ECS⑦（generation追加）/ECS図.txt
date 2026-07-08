@@ -1,0 +1,28 @@
+ComponentManagerのm_umTypeToCompArray
+→（1、ComponentArray＝コンポーネントの種類（HP））
+　→（プレイヤー、HPコンポーネント）
+　→（敵、、HPコンポーネント）
+→（2、ComponentArray＝コンポーネントの種類（Position））
+　→（プレイヤー、Positionコンポーネント）
+　→（敵、、Positionコンポーネント）
+→（3、ComponentArray＝コンポーネントの種類（Name））
+　→（プレイヤー、Nameコンポーネント）
+　→（敵、、Nameコンポーネント）
+
+
+m_umTypeToCompArray
+│
+├ TypeID 1
+│   └ ComponentArray<HPComponent>
+│       ├ (PlayerEntity , HPComponent)
+│       └ (EnemyEntity  , HPComponent)
+│
+├ TypeID 2
+│   └ ComponentArray<PositionComponent>
+│       ├ (PlayerEntity , PositionComponent)
+│       └ (EnemyEntity  , PositionComponent)
+│
+└ TypeID 3
+    └ ComponentArray<NameComponent>
+        ├ (PlayerEntity , NameComponent)
+        └ (EnemyEntity  , NameComponent)

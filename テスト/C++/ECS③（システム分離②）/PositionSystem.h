@@ -1,0 +1,29 @@
+#pragma once
+
+#include <iostream>
+
+#include "ComponentManager.h"
+#include "PositionComponent.h"
+
+class PositionSystem
+{
+public:
+
+    void Update()
+    {
+        auto array = ComponentManager::Instance().GetArray<PositionComponent>();
+
+        if (!array) return;
+
+        auto& comps = array->GetComponents();
+
+        for (auto& pos : comps)
+        {
+            std::cout << "Position : "
+                      << pos.m_x
+                      << ", "
+                      << pos.m_y
+                      << std::endl;
+        }
+    }
+};

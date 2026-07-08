@@ -1,0 +1,74 @@
+#pragma once
+
+#include <unordered_map>
+#include <memory>
+
+#include "IComponentArray.h"
+#include "ComponentArray.h"
+
+// 全ComponentArrayを管理するクラス
+class ComponentManager
+{
+    // 公開関数
+public:
+
+    // コンポーネントを追加する関数
+    template<typename CompType>
+    CompType* AddComponent()
+    {
+        // CompType専用IDを取得
+        size_t type = ComponentArray<CompType>::GetID();
+
+        // まだその型のComponentArrayが存在しない場合
+        if (m_umTypeToCompArray.find(type) == m_umTypeToCompArray.end())
+        {
+            // 新しいComponentArrayを生成して登録
+            m_umTypeToCompArray[type] = std::make_unique<ComponentArray<CompType>>();
+        }
+
+        // ComponentArray<CompType>* 型へ変換
+        // その後コンポーネントを追加して返す
+        return static_cast<ComponentArray<CompType>*>(m_umTypeToCompArray[type].get())->AddComponent();
+    }
+
+    // コンポーネントarrayを取得
+    template<typename CompType>
+    ComponentArray<CompType>* GetArray()
+    {   
+        size_t type = ComponentArray<CompType>::GetID();
+
+        //auto it = m_umTypeToCompArray.find(type);
+    
+        if (m_umTypeToCompArray.find(type) == m_umTypeToCompArray.end())
+        {
+            return nullptr;
+        }
+    
+        //return static_cast<ComponentArray<CompType>*>(it->second.get());
+        return static_cast<ComponentArray<CompType>*>(m_umTypeToCompArray[type].get());
+    }
+
+    // 内部パラメータ
+private:
+
+    // コンポーネントマップ
+    std::unordered_map<size_t,std::unique_ptr<IComponentArray>> m_umTypeToCompArray;
+
+    // 内部関数
+private:
+    // Singleton化のためコンストラクタをprivate化
+    ComponentManager() {}
+
+    // 公開関数
+public:
+
+    // インスタンスを取得
+    static ComponentManager& Instance()
+    {
+        // 初回のみ生成される唯一のインスタンス
+        static ComponentManager instance;
+
+        // 生成したインスタンスを返す
+        return instance;
+    }
+};

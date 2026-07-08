@@ -1,0 +1,5 @@
+通常
+・g++ Component.cpp -o Component.exe
+
+日本
+・g++ Component.cpp -o Component.exe -fexec-charset=CP932
